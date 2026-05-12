@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / IDE
+.claude/
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Local model artifacts (large)
+models/
+ov_cache/
+
+# Benchmark output (results not tracked per project policy)
+Benchmark/
+charts/
+*.csv
+*.CSV
+phases*.json
+hwinfo*.csv
+check_report.md
+Benchmark_log.md
+
+# Documentation / write-ups (not tracked)
+BLOG.md
+Benchmark.md
+
+# Scratch / temporary
+*.log
+*.tmp
