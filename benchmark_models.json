@@ -181,5 +181,25 @@
     "self_convert": false,
     "official_ir_only": true,
     "note": "Self-convert not feasible on 32GB RAM, official OV IR (int4/int8) only"
+  },
+  {
+    "alias": "gemma-4-e2b",
+    "size": "~5B (2.3B effective)",
+    "family": "Gemma 4",
+    "hf_repo": "google/gemma-4-E2B-it",
+    "gated": false,
+    "pipeline": "VLM",
+    "self_convert": true,
+    "note": "Multimodal (VLMPipeline). kv_shared_layer_index monkey-patch required"
+  },
+  {
+    "alias": "gemma-4-e4b",
+    "size": "~8B (4.5B effective)",
+    "family": "Gemma 4",
+    "hf_repo": "google/gemma-4-E4B-it",
+    "gated": false,
+    "pipeline": "VLM",
+    "self_convert": true,
+    "note": "Multimodal (VLMPipeline). kv_shared_layer_index monkey-patch required"
   }
 ]

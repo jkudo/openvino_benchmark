@@ -54,7 +54,7 @@ def short_name(hf_repo: str) -> str:
 def ir_dir_for(entry: dict, quant: str, source: str) -> Path:
     short = short_name(entry["hf_repo"])
     if source == "self":
-        return MODELS_ROOT / f"{short}-{quant}-ov"
+        return MODELS_ROOT / f"{short}-{quant}-self-ov"
     else:  # official
         owner = entry["hf_repo"].split("/", 1)[0]
         return OFFICIAL_DIR / f"{owner}--{short}-{quant}-ov"

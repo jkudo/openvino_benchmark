@@ -20,7 +20,7 @@ param(
     [int]$LowSpaceThreshold = 30,
     [int]$LowSpaceTarget = 50,
     [string]$HWiNFOExe = "C:\Program Files\HWiNFO64\HWiNFO64.exe",
-    [string]$OnlyAlias = ""
+    [string[]]$OnlyAlias = @()
 )
 
 $ErrorActionPreference = "Continue"
@@ -90,13 +90,13 @@ except Exception as e:
 
 # Iterate models
 $models = Get-Content (Join-Path $project_root $BenchConfig) | ConvertFrom-Json
-if ($OnlyAlias) {
-    $models = $models | Where-Object { $_.alias -eq $OnlyAlias }
+if ($OnlyAlias -and $OnlyAlias.Count -gt 0) {
+    $models = $models | Where-Object { $OnlyAlias -contains $_.alias }
     if (-not $models) {
-        Write-Host "[error] OnlyAlias '$OnlyAlias' not found in $BenchConfig"
+        Write-Host "[error] OnlyAlias '$($OnlyAlias -join ',')' not found in $BenchConfig"
         exit 1
     }
-    Write-Host "[start] $(@($models).Count) model (filter: $OnlyAlias), free=$(Get-FreeGB) GB"
+    Write-Host "[start] $(@($models).Count) model(s) (filter: $($OnlyAlias -join ',')), free=$(Get-FreeGB) GB"
 } else {
     Write-Host "[start] $($models.Count) models, free=$(Get-FreeGB) GB, bench_root=$bench_root"
 }
@@ -122,7 +122,7 @@ foreach ($m in $models) {
     # Step 1: convert / download all IR variants for this model
     foreach ($q in $Quants) {
         if ($Sources -contains "self" -and $m.self_convert) {
-            $out_dir = Join-Path $project_root "models\${short}-${q}-ov"
+            $out_dir = Join-Path $project_root "models\${short}-${q}-self-ov"
             Convert-IfMissing -ModelId $hf -Quant $q -Pipeline $pipeline -OutDir $out_dir | Out-Null
         }
         if ($Sources -contains "official") {
